@@ -1,0 +1,7 @@
+variable,label,type,unit,source,source_code,missing_policy
+country,Country name,string,,World Bank WDI,,never missing
+country_code,ISO3 country code,string,,World Bank WDI,,never missing
+year,Calendar year,integer,year,World Bank WDI,,never missing
+gdp_growth,GDP growth (annual %),numeric,percent,World Bank WDI,NY.GDP.MKTP.KD.ZG,blank if not published; never imputed
+inflation,"Inflation, consumer prices (annual %)",numeric,percent,World Bank WDI,FP.CPI.TOTL.ZG,blank if not published; never imputed
+unemployment,"Unemployment, total (% of total labor force) (modeled ILO estimate)",numeric,percent,World Bank WDI,SL.UEM.TOTL.ZS,blank if not published; never imputed
