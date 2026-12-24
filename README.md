@@ -1,7 +1,16 @@
-
 # Excel and Stata Research Datasets
 
 Cleaned, validated and prepared research datasets for econometric analysis, with a reproducible Excel-to-Stata workflow, by **Abul Hosen** (Bachelor of Finance (Islamic Finance), Albukhary International University, Kedah, Malaysia).
+
+## Workbook preview
+
+![Excel workbook preview](images/workbook_preview.png)
+
+The workbook opens on a **Dashboard** sheet (KPI cards, GDP growth vs inflation line chart, unemployment bar chart - all live formulas), followed by **Data**, **Validation** (PASS/FAIL checks) and **Dictionary** sheets.
+
+![GDP growth vs inflation](images/chart_gdp_inflation.png)
+
+![Unemployment](images/chart_unemployment.png)
 
 ## What this project shows
 - The full data-preparation pipeline used in applied finance research: raw source values, cleaning rules, validation checks, data dictionary, Stata do-file, descriptive statistics.
@@ -15,7 +24,10 @@ Cleaned, validated and prepared research datasets for econometric analysis, with
 | `data/data_dictionary.csv` | Variable labels, units, source codes, missing-value policy |
 | `stata/01_import_clean_validate.do` | Imports CSV, labels variables, validates, saves .dta |
 | `stata/02_descriptive_statistics.do` | Summary statistics, correlations, missing-value audit |
-| `excel/build_validation_workbook.py` | Builds the Excel workbook with checks sheet |
+| `data/malaysia_macro_panel_2015_2024.xlsx` | Excel workbook: Dashboard, Data, Validation, Dictionary |
+| `images/workbook_preview.png` | Workbook preview image shown above |
+| `excel/build_validation_workbook.py` | Builds the Excel workbook (live formulas, charts) |
+| `excel/build_preview_images.py` | Builds the preview and chart images from the CSV |
 | `docs/cleaning_and_validation_rules.md` | Every cleaning and validation rule, with rationale |
 | `docs/reproducibility_checklist.md` | Step-by-step rerun instructions |
 
@@ -28,7 +40,7 @@ Cleaned, validated and prepared research datasets for econometric analysis, with
 6. Validation must pass before analysis: row count, year range, duplicate keys, plausible ranges, missing counts reported.
 
 ## How to reproduce
-Excel: `python excel/build_validation_workbook.py` creates the workbook with Data, Dictionary and Checks sheets; every check cell is a live formula.
+Excel: `python excel/build_validation_workbook.py` creates the workbook with Dashboard, Data, Validation and Dictionary sheets; every KPI and check cell is a live formula. `python excel/build_preview_images.py` rebuilds the preview images.
 Stata: run `stata/01_import_clean_validate.do`, then `stata/02_descriptive_statistics.do`. The do-files use relative paths and log every command.
 
 ## Data sources
